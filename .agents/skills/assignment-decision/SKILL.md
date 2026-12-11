@@ -5,9 +5,9 @@ description: Research and discuss an AIDI 1100 project choice, resolve an ambigu
 
 # Assignment decision
 
-1. Restate the choice and why it matters for the current assignment and what comes next. Check the route, glossary, and relevant course material or dataset before asking about facts you can verify yourself.
-2. Present one open choice at a time, with plausible options and a plain-language trade-off. Give a recommendation as a proposal when evidence supports one. For a fuzzy term, test one edge case, such as whether two sales on the same day can enter each other's comparison windows.
-3. Ask the student what they choose and why. Record their choice and rationale in the current `A3.md`, `A4.md` or `A5.md`, with the evidence or example. Mark unanswered choices open. Update `GLOSSARY.md` only if the meaning of a shared term changed.
-4. Read the decision back briefly and identify its effect on the next step. When revising a choice from an earlier assignment, name the new evidence and what needs to change downstream.
+1. Check the route, glossary, existing decisions, and the source that bears on the choice. Act on routine work, investigate a fact you can verify, and ask the student for a choice that changes the design or submission.
+2. Ask one real question at a time. Give the options, their practical trade-off, and a recommendation with its reason when the evidence supports one. For a choice that is hard to undo, add what revisiting it would cost. If the language is ambiguous, test it on a concrete case, such as two genuine sales of one lot versus a single transaction recorded against several lots.
+3. Ask for the student's choice and why. Keep proposals open until the student confirms. Record their choice and rationale in the current `A3.md`, `A4.md` or `A5.md`, with a source or example. Update `GLOSSARY.md` when the meaning of a shared term changes.
+4. Restate the agreed choice in plain language and say which later work it affects. If the evidence changes an earlier choice, record the new finding and revisit the affected checks.
 
-Adapted from Matt Pocock's [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) and the ICM template's [human-call](https://github.com/bipin-a/icm-software-workspace-template/tree/main/.agents/skills/human-call).
+Adapted from Matt Pocock's [domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) and [grill-with-docs](https://github.com/mattpocock/skills/tree/main/skills/engineering/grill-with-docs), and the ICM template's [human-call](https://github.com/bipin-a/icm-software-workspace-template/tree/main/.agents/skills/human-call).

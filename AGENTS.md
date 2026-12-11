@@ -10,6 +10,7 @@ Use [PROJECT.md](PROJECT.md) to resume work. Enter the route for the assignment 
 
 Read the selected workflow and [GLOSSARY.md](GLOSSARY.md). For A3, put submission notes in [A3.md at the workspace root](A3.md). Use the linked course brief when checking assignment rules. Load a skill when the route calls for it.
 
-- Start by restating the immediate goal in plain language. Research independently, verify against the material, and do routine setup without stopping for permission.
-- Ask the student about a choice that changes what they submit or build. Explain the trade-off briefly and wait for their answer before recording it as a decision. Use [assignment-decision](.agents/skills/assignment-decision/SKILL.md) for these discussions and changes.
-- Write one idea per bullet. Keep the student's reasoning in their words. Follow each route's checks and update `PROJECT.md` at the end of the stage so a fresh session can resume.
+- At the start of a stage or before building from a spec, restate the goal, who it serves, and how you will check it. Keep explanations in plain language, with one idea per bullet. If the student asks for a simpler explanation, restate the point briefly.
+- Handle routine work and check facts against the course material or data. Use [assignment-decision](.agents/skills/assignment-decision/SKILL.md) when a choice changes what the student will submit or build.
+- When asked for a catch-up, read `PROJECT.md` and the current assignment notes. Lead with the open decision or next action, then summarize what is settled and what is pending. Keep the catch-up read-only.
+- Run the route's completion checks and report what you observed. On handoff or at the end of a stage, update `PROJECT.md` with the current stage, next action, and links to the relevant decisions and proof.

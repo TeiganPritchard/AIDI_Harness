@@ -6,7 +6,7 @@
 
 **Next decision** · Choose the primary metric for the seller-facing probability, then use it to choose a benchmark and two models. The first research proposal is in [A3.md](A3.md#metric-and-benchmark-to-consider).
 
-Start a session in this folder and ask `What should I do for Assignment 3?` The route begins in [AGENTS.md](AGENTS.md). Keep decisions and their reasons in the assignment document that owns them. This page only tracks the active assignment and the next step.
+Start a session in this folder and ask `What should I do for Assignment 3?` or `Catch me up.` The route begins in [AGENTS.md](AGENTS.md). On handoff, leave the current stage, next action, and links to settled decisions or verification in this page. Keep the decision and its reasoning in the assignment notes.
 
 ## Course lecture map
 
