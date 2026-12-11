@@ -1,0 +1,19 @@
+{
+  "reference_counts": {
+    "joined_2025": 7908,
+    "labelled_2025": 7894,
+    "development_rows": 3750,
+    "development_positive": 2030,
+    "holdout_rows": 4144,
+    "holdout_positive": 2200
+  },
+  "actual_counts": {
+    "joined_2025": 7908,
+    "labelled_2025": 7894,
+    "development_rows": 3750,
+    "development_positive": 2030,
+    "holdout_rows": 4144,
+    "holdout_positive": 2200
+  },
+  "confirmed_exclusions": []
+}
