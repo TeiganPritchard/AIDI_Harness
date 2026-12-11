@@ -39,3 +39,13 @@ Rerun any development experiment by giving its `config.json` path. The result is
 ```
 
 The final July–December result, trained model, and exact A5 feature example are saved in [`artifacts/a4`](artifacts/a4/). See [the A5 handoff](A4.md#part-5--handoff-to-a5) before reusing them.
+
+### Try the saved model
+
+From the repository root, run the recorded example using the same fitted pipeline and feature module as A4.
+
+```powershell
+.\.venv\Scripts\python.exe -m queens_sales.demo
+```
+
+To try a different Queens home, use its 10-digit borough, block and lot ID (BBL) with `--bbl` and set the proposed date with `--date YYYY-MM-DD`. This reads the lot from the archived PLUTO ZIP in `data/raw`. The date contributes the year used to calculate building age.
