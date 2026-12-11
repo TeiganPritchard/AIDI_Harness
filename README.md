@@ -49,3 +49,9 @@ From the repository root, run the recorded example using the same fitted pipelin
 ```
 
 To try a different Queens home, use its 10-digit borough, block and lot ID (BBL) with `--bbl` and set the proposed date with `--date YYYY-MM-DD`. This reads the lot from the archived PLUTO ZIP in `data/raw`. The date contributes the year used to calculate building age.
+
+The [A4 evaluation notebook](notebooks/a4-model-evaluation.ipynb) has saved outputs, including a sample prediction, confusion matrix, accuracy, precision, recall, F1, ROC AUC, and calibration. The charts use the April–June validation folds. To rerun the cells in VS Code or Jupyter, use the Python environment from the A4 setup and add the notebook dependencies.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install matplotlib==3.10.7 ipykernel==6.30.1
+```
