@@ -1,0 +1,8 @@
+{
+  "name": "03-log-area",
+  "model": "logistic",
+  "compare_with": "01-logistic",
+  "log_lotarea": true,
+  "expectation": "Compressing the long right tail of lot area may reduce the influence of very large lots on the logistic probabilities.",
+  "grid": {"C": [0.1, 1.0, 10.0]}
+}

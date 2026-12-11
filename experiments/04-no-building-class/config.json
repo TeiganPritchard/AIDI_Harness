@@ -1,0 +1,8 @@
+{
+  "name": "04-no-building-class",
+  "model": "logistic",
+  "compare_with": "01-logistic",
+  "drop_feature": "bldgclass",
+  "expectation": "Residential unit count may capture enough of building class's signal for five inputs to score similarly to six.",
+  "grid": {"C": [0.1, 1.0, 10.0]}
+}

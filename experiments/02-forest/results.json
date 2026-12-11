@@ -1,0 +1,84 @@
+{
+  "config": {
+    "name": "02-forest",
+    "model": "forest",
+    "compare_with": "01-logistic",
+    "expectation": "Nonlinear effects and interactions between the same six inputs may improve the score over the logistic model.",
+    "grid": {
+      "max_depth": [
+        6,
+        12
+      ],
+      "min_samples_leaf": [
+        5,
+        20
+      ]
+    }
+  },
+  "training_table_sha256": "80124321a27a164bdd646f2eb5d4e648776b65f4e5c9f4451837966da34ea0e7",
+  "features": [
+    "lotarea",
+    "bldgarea",
+    "unitsres",
+    "building_age",
+    "zipcode",
+    "bldgclass"
+  ],
+  "scoring": "brier_score",
+  "mean_brier": 0.19730740038035946,
+  "std_brier": 0.002976119089194517,
+  "best_parameters": {
+    "model__max_depth": 12,
+    "model__min_samples_leaf": 5
+  },
+  "folds": [
+    {
+      "validation_month": "2025-04",
+      "train_rows": 1820,
+      "validation_rows": 629,
+      "brier": 0.19888428820214987
+    },
+    {
+      "validation_month": "2025-05",
+      "train_rows": 2449,
+      "validation_rows": 662,
+      "brier": 0.19313946007980518
+    },
+    {
+      "validation_month": "2025-06",
+      "train_rows": 3111,
+      "validation_rows": 639,
+      "brier": 0.19989845285912336
+    }
+  ],
+  "grid_results": [
+    {
+      "parameters": {
+        "model__max_depth": 6,
+        "model__min_samples_leaf": 5
+      },
+      "mean_brier": 0.20545125667901684
+    },
+    {
+      "parameters": {
+        "model__max_depth": 6,
+        "model__min_samples_leaf": 20
+      },
+      "mean_brier": 0.20903098482459068
+    },
+    {
+      "parameters": {
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 5
+      },
+      "mean_brier": 0.19730740038035946
+    },
+    {
+      "parameters": {
+        "model__max_depth": 12,
+        "model__min_samples_leaf": 20
+      },
+      "mean_brier": 0.20593556091097084
+    }
+  ]
+}

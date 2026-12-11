@@ -1,0 +1,7 @@
+{
+  "name": "01-logistic",
+  "model": "logistic",
+  "compare_with": "00-benchmark",
+  "expectation": "The six property inputs should reduce probability error against the same estimate for every sale.",
+  "grid": {"C": [0.1, 1.0, 10.0]}
+}

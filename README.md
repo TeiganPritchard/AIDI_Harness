@@ -2,7 +2,7 @@
 
 This course project designs a model that takes a Queens address and proposed sale date and estimates the chance of selling above the median of recent eligible sales in the same ZIP. The estimate helps a home seller decide whether to discuss an above-median asking price.
 
-**Current stage** · Assignment 3 research and design. See [A3.md](A3.md) for the write-up and [PROJECT.md](PROJECT.md) for the next action.
+**Current stage** · Assignment 4 training and experiments. See [A4.md](A4.md) for the spec and results, [A3.md](A3.md) for the design, and [PROJECT.md](PROJECT.md) for the next action.
 
 ## Assignments
 
@@ -17,3 +17,25 @@ This course project designs a model that takes a Queens address and proposed sal
 Open the repository root in Codex and ask “What should I do for Assignment 3?” or “Catch me up” for a read-only status summary. The agent starts with [AGENTS.md](AGENTS.md), reads the [project glossary](GLOSSARY.md), and uses the [decision skill](.agents/skills/assignment-decision/SKILL.md) to research choices and record the student's reasoning. The [lecture map](PROJECT.md#course-lecture-map) links the course material used to design the workflow.
 
 The [A3 workflow](stages/A3.md#primary-data-for-the-supported-track) links to the official Queens workbooks and PLUTO 24v2 download. Use `data/raw/` for downloaded inputs as the project moves into implementation.
+
+## Run A4 locally
+
+Use Python 3.13. Put `2024_queens.xlsx`, `2025_queens.xlsx` and `nyc_pluto_24v2_csv.zip` in `data/raw`, or pass their directory with `--raw-dir`.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m queens_sales.build_training
+```
+
+The build creates `training.csv`, `build-report.json` and `example-input.json` in `data/processed`. Keep confirmed multi-lot exclusions in a separate CSV with `bbl`, `sale_date`, `sale_price` and `evidence` columns. Pass it to the build with `--confirmed-multi-lot` if applicable.
+
+Rerun any development experiment by giving its `config.json` path. The result is written next to the config. Use `--output` to compare a rerun without replacing a saved result.
+
+```powershell
+.\.venv\Scripts\python.exe -m queens_sales.experiments experiments/00-benchmark/config.json
+.\.venv\Scripts\python.exe -m queens_sales.experiments experiments/01-logistic/config.json
+```
+
+The final July–December result, trained model, and exact A5 feature example are saved in [`artifacts/a4`](artifacts/a4/). See [the A5 handoff](A4.md#part-5--handoff-to-a5) before reusing them.

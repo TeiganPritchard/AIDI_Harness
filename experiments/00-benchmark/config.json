@@ -1,0 +1,7 @@
+{
+  "name": "00-benchmark",
+  "model": "prior",
+  "compare_with": null,
+  "expectation": "The training-fold positive rate should give a steady reference score without property information.",
+  "grid": {}
+}

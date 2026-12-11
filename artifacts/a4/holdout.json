@@ -1,0 +1,22 @@
+{
+  "selected_config": "02-forest",
+  "development_brier": 0.19730740038035946,
+  "holdout_brier": 0.1936767882628906,
+  "development_rows": 3750,
+  "development_positive_share": 0.5413333333333333,
+  "holdout_rows": 4144,
+  "holdout_positive_share": 0.5308880308880309,
+  "feature_psi": {
+    "lotarea": 0.001729532044751578,
+    "bldgarea": 0.0016673736136915164,
+    "building_age": 0.005014939641514988
+  },
+  "development_permutation_importance": {
+    "bldgarea": 0.02607878251686642,
+    "lotarea": 0.013433047227157088,
+    "bldgclass": 0.010305857221558377,
+    "unitsres": 0.005230970693912709,
+    "building_age": 0.0018963328479922696,
+    "zipcode": 0.001429101831805409
+  }
+}

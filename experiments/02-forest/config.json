@@ -1,0 +1,7 @@
+{
+  "name": "02-forest",
+  "model": "forest",
+  "compare_with": "01-logistic",
+  "expectation": "Nonlinear effects and interactions between the same six inputs may improve the score over the logistic model.",
+  "grid": {"max_depth": [6, 12], "min_samples_leaf": [5, 20]}
+}

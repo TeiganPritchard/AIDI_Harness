@@ -1,0 +1,19 @@
+{
+  "model_version": "a4-02-forest",
+  "selected_config": "02-forest",
+  "training_date_start": "2025-01-02",
+  "training_date_end": "2025-06-30",
+  "pluto_version": "24v2",
+  "feature_order": [
+    "lotarea",
+    "bldgarea",
+    "unitsres",
+    "building_age",
+    "zipcode",
+    "bldgclass"
+  ],
+  "positive_label": 1,
+  "decision_threshold": 0.5,
+  "training_table_sha256": "80124321a27a164bdd646f2eb5d4e648776b65f4e5c9f4451837966da34ea0e7",
+  "scikit_learn_version": "1.7.2"
+}
