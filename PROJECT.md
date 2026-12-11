@@ -4,7 +4,9 @@
 
 **Working track** · The supported Queens home-sales task. The intended user and the decision they face are recorded in [A3.md](A3.md).
 
-**Next decision** · Choose the primary metric for the seller-facing probability, then use it to choose a benchmark and two models. The first research proposal is in [A3.md](A3.md#metric-and-benchmark-to-consider).
+**Status** · The A3 write-up and harness are ready for local review. The chosen metric, benchmark, models and feature rules are in [A3.md](A3.md#part-3--research-decisions).
+
+**Next action** · Review the glossary and walk-test notes before recording the A3 walkthrough. Keep the repository local until the student chooses to publish to their course repo.
 
 Start a session in this folder and ask `What should I do for Assignment 3?` or `Catch me up.` The route begins in [AGENTS.md](AGENTS.md). On handoff, leave the current stage, next action, and links to settled decisions or verification in this page. Keep the decision and its reasoning in the assignment notes.
 

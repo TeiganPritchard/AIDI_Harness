@@ -2,13 +2,13 @@
 
 This course project designs a model that takes a Queens address and proposed sale date and estimates the chance of selling above the median of recent eligible sales in the same ZIP. The estimate helps a home seller decide whether to discuss an above-median asking price.
 
-**Current stage** · Assignment 3 research and design. See [A3.md](A3.md) for the working submission and [PROJECT.md](PROJECT.md) for the next decision.
+**Current stage** · Assignment 3 research and design. See [A3.md](A3.md) for the write-up and [PROJECT.md](PROJECT.md) for the next action.
 
 ## Assignments
 
 | Assignment | Workflow |
 | --- | --- |
-| A3 · Research and design | [Harness, decision notes, source checks and candidate features](stages/A3.md) |
+| A3 · Research and design | [Harness, decision notes, source checks and selected features](stages/A3.md) |
 | A4 · Train and evaluate | [Training pipeline, experiments and model handoff](stages/A4.md) |
 | A5 · Serve the model | [Data import, FastAPI endpoint and feature parity tests](stages/A5.md) |
 
