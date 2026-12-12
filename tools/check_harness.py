@@ -8,11 +8,16 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = {f"workflows/A{number}.md" for number in (3, 4, 5)}
+PHASE_DIRECTORIES = ("01_understand", "02_design", "03_build", "04_validate", "07_learn")
+PHASE_LINKS = {f"{name}/CONTEXT.md" for name in PHASE_DIRECTORIES}
+PHASES = {f"workflows/{link}" for link in PHASE_LINKS}
+PHASE_HEADINGS = {name.split("_", 1)[1] for name in PHASE_DIRECTORIES}
+WORKFLOW_INDEX = "workflows/CONTEXT.md"
 SKILLS = {
     ".agents/skills/assignment-decision/SKILL.md",
     ".agents/skills/assignment-review/SKILL.md",
 }
-CORE = {"AGENTS.md", "CONTEXT.md", "PROJECT.md", "GLOSSARY.md", "README.md", *ROUTES, *SKILLS}
+CORE = {"AGENTS.md", "CONTEXT.md", "PROJECT.md", "GLOSSARY.md", "README.md", WORKFLOW_INDEX, *ROUTES, *PHASES, *SKILLS}
 LINK = re.compile(r"\[[^\[\]\n]+\]\(([^()\n]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)(?:\s+#+)?$")
 FENCE = re.compile(r"^\s*(`{3,}|~{3,})")
@@ -61,12 +66,22 @@ def check(root: Path) -> tuple[list[str], int]:
     if "CONTEXT.md" not in LINK.findall(text[root / "AGENTS.md"]):
         failures.append("AGENTS.md should link to the CONTEXT.md route map.")
     linked_routes = set(LINK.findall(text[root / "CONTEXT.md"]))
-    for name in sorted((ROUTES | SKILLS) - linked_routes):
+    for name in sorted((ROUTES | SKILLS | {WORKFLOW_INDEX}) - linked_routes):
         failures.append(f"CONTEXT.md is missing the route to {name}.")
 
-    active_line = next((line for line in text[root / "PROJECT.md"].splitlines() if line.startswith("**Active assignment**")), "")
-    if len(ROUTES.intersection(LINK.findall(active_line))) != 1:
-        failures.append("PROJECT.md should link its active assignment to exactly one assignment workflow.")
+    phase_links = set(LINK.findall(text[root / WORKFLOW_INDEX]))
+    for name in sorted(PHASE_LINKS - phase_links):
+        failures.append(f"{WORKFLOW_INDEX} is missing the phase link to {name}.")
+    for route in sorted(ROUTES):
+        missing = PHASE_HEADINGS - markdown_anchors(text[root / route])
+        if missing:
+            failures.append(f"{route} is missing phase headings: {', '.join(sorted(missing))}.")
+
+    project_lines = text[root / "PROJECT.md"].splitlines()
+    for label, targets in (("Active assignment", ROUTES), ("Active phase", PHASES)):
+        line = next((line for line in project_lines if line.startswith(f"**{label}**")), "")
+        if len(targets.intersection(LINK.findall(line))) != 1:
+            failures.append(f"PROJECT.md should have one valid link in its {label} entry.")
 
     anchors = {}
     for path, content in text.items():
@@ -101,7 +116,7 @@ def main() -> int:
         for failure in failures:
             print(f"- {failure}")
         return 1
-    print(f"Harness check passed for {len(ROUTES)} assignment routes and {checked} Markdown files.")
+    print(f"Harness check passed for {len(ROUTES)} assignment routes, {len(PHASES)} phases, and {checked} Markdown files.")
     return 0
 
 

@@ -2,6 +2,8 @@
 
 **Active assignment** · [A4 · Build and evaluate](workflows/A4.md)
 
+**Active phase** · [Validate](workflows/04_validate/CONTEXT.md)
+
 **Working track** · The supported Queens home-sales task. The intended user and the decision they face are recorded in [A3.md](A3.md).
 
 **Evidence** · [A3 design](A3.md), [A4 results](A4.md#part-4--results), [evaluation notebook](notebooks/a4-model-evaluation.ipynb), and [saved A4 holdout](artifacts/a4/holdout.json).

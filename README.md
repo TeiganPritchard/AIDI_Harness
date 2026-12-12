@@ -14,9 +14,9 @@ This course project designs a model that takes a Queens address and proposed sal
 
 ## Using the harness
 
-Open the repository root in Codex and name the assignment or say `Catch me up`. [AGENTS.md](AGENTS.md) points to [CONTEXT.md](CONTEXT.md). Assignment workflows live in [`workflows/`](workflows/), and reusable skills live in [`.agents/skills/`](.agents/skills/). The route map follows the solo approach in the [ICM Software Workspace Template](https://github.com/bipin-a/icm-software-workspace-template).
+Open the repository root in Codex and name the assignment or say `Catch me up`. [AGENTS.md](AGENTS.md) points to [CONTEXT.md](CONTEXT.md) for assignment selection and to the [workflow phases](workflows/CONTEXT.md). Reusable skills live in [`.agents/skills/`](.agents/skills/). The route map follows the solo approach in the [ICM Software Workspace Template](https://github.com/bipin-a/icm-software-workspace-template).
 
-Ask `Check the project docs` to review evidence against the current assignment. Run the structural check from the repo root using `python tools/check_harness.py`.
+Ask `Check the project docs` to review evidence against the current assignment. Run `python tools/check_harness.py` from the repo root to check assignment routes, phase links, and skill definitions.
 
 The [A3 workflow](workflows/A3.md#primary-data-for-the-supported-track) links to the official Queens workbooks and PLUTO 24v2 download. Use `data/raw/` for downloaded inputs as the project moves into implementation.
 
