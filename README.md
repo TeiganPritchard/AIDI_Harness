@@ -18,6 +18,8 @@ Open the repository root in Codex and name the assignment or say `Catch me up`. 
 
 Ask `Check the project docs` to review evidence against the current assignment. Run `python tools/check_harness.py` from the repo root to check assignment routes, phase links, and skill definitions.
 
+The [skill menu](CONTEXT.md#common-requests) shows what to ask for. In Codex you can say `Catch me up`, `Hand this off`, or `Use $grill-with-docs to review my A5 plan`.
+
 The [A3 workflow](workflows/A3.md#primary-data-for-the-supported-track) links to the official Queens workbooks and PLUTO 24v2 download. Use `data/raw/` for downloaded inputs as the project moves into implementation.
 
 ## Run A4 locally

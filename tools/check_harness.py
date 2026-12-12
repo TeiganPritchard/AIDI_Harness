@@ -13,10 +13,11 @@ PHASE_LINKS = {f"{name}/CONTEXT.md" for name in PHASE_DIRECTORIES}
 PHASES = {f"workflows/{link}" for link in PHASE_LINKS}
 PHASE_HEADINGS = {name.split("_", 1)[1] for name in PHASE_DIRECTORIES}
 WORKFLOW_INDEX = "workflows/CONTEXT.md"
-SKILLS = {
-    ".agents/skills/assignment-decision/SKILL.md",
-    ".agents/skills/assignment-review/SKILL.md",
-}
+SKILL_NAMES = (
+    "assignment-decision", "assignment-review", "domain-modeling", "grill-with-docs",
+    "human-call", "handoff", "ketchup",
+)
+SKILLS = {f".agents/skills/{name}/SKILL.md" for name in SKILL_NAMES}
 CORE = {"AGENTS.md", "CONTEXT.md", "PROJECT.md", "GLOSSARY.md", "README.md", WORKFLOW_INDEX, *ROUTES, *PHASES, *SKILLS}
 LINK = re.compile(r"\[[^\[\]\n]+\]\(([^()\n]+)\)")
 HEADING = re.compile(r"^#{1,6}\s+(.+?)(?:\s+#+)?$")
@@ -90,6 +91,8 @@ def check(root: Path) -> tuple[list[str], int]:
             expected = f"name: {path.parent.name}"
             if len(frontmatter) != 3 or frontmatter[0] or expected not in frontmatter[1].splitlines():
                 failures.append(f"{path.relative_to(root)} should declare {expected} in YAML frontmatter.")
+            elif not re.search(r"^description:[ \t]+\S", frontmatter[1], re.MULTILINE):
+                failures.append(f"{path.relative_to(root)} should have a skill description.")
 
         for number, line in markdown_lines(content):
             for link in LINK.findall(line):
@@ -116,7 +119,7 @@ def main() -> int:
         for failure in failures:
             print(f"- {failure}")
         return 1
-    print(f"Harness check passed for {len(ROUTES)} assignment routes, {len(PHASES)} phases, and {checked} Markdown files.")
+    print(f"Harness check passed for {len(ROUTES)} assignment routes, {len(PHASES)} phases, {len(SKILLS)} project skills, and {checked} Markdown files.")
     return 0
 
 

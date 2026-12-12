@@ -14,8 +14,12 @@ Choose the requested assignment and the [phase that advances it](workflows/CONTE
 
 | Request | Start here |
 | --- | --- |
-| `Catch me up` | Read [PROJECT.md](PROJECT.md) and the linked assignment notes. Lead with the open choice or next action. Summarize without editing. |
-| A choice affects the design or submission | Use [assignment-decision](.agents/skills/assignment-decision/SKILL.md) and write an agreed choice in the assignment notes. |
-| `Check the project docs` or review an assignment | Use [assignment-review](.agents/skills/assignment-review/SKILL.md) to check the documentation and identify the evidence needed for readiness. |
+| `Catch me up` | [ketchup](.agents/skills/ketchup/SKILL.md) gives a read-only status summary. |
+| `Hand this off` | [handoff](.agents/skills/handoff/SKILL.md) saves the current phase, evidence, and next action in `PROJECT.md`. |
+| `Review my plan with me` | [grill-with-docs](.agents/skills/grill-with-docs/SKILL.md) works through the open choices one at a time. |
+| `Clarify this term` | [domain-modeling](.agents/skills/domain-modeling/SKILL.md) checks the meaning against an example and records the agreed wording. |
+| Determine whether an answer is needed | [human-call](.agents/skills/human-call/SKILL.md) helps the agent decide whether to act, investigate, or ask. |
+| Resolve one choice that affects the design or submission | [assignment-decision](.agents/skills/assignment-decision/SKILL.md) compares the options and records the student's choice. |
+| `Check the project docs` or review an assignment | [assignment-review](.agents/skills/assignment-review/SKILL.md) checks the brief, evidence, and readiness. |
 
 The route map and the focused checks follow the solo workflow ideas in the [ICM Software Workspace Template](https://github.com/bipin-a/icm-software-workspace-template).
