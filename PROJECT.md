@@ -1,14 +1,16 @@
 # AIDI 1100 course project
 
-**Active assignment** · [A3 · Research and design](stages/A3.md)
+**Active assignment** · [A3 · Research and design](workflows/A3.md)
+
+**Active phase** · [Validate](workflows/04_validate/CONTEXT.md)
 
 **Working track** · The supported Queens home-sales task. The intended user and the decision they face are recorded in [A3.md](A3.md).
 
-**Status** · The A3 write-up and harness are ready for local review. The chosen metric, benchmark, models and feature rules are in [A3.md](A3.md#part-3--research-decisions).
+**Evidence** · [A3 walk test](A3.md#walk-test), [research decisions](A3.md#part-3--research-decisions), and [verified PLUTO fields](references/pluto-24v2.md).
 
-**Next action** · Review the glossary and walk-test notes before recording the A3 walkthrough. Keep the repository local until the student chooses to publish to their course repo.
+**Next action** · Review the glossary and walk-test notes for any remaining A3 recording or submission work. Find the implementation and results on the [A4 training branch](https://github.com/TeiganPritchard/AIDI_Harness/tree/a4-training).
 
-Start a session in this folder and ask `What should I do for Assignment 3?` or `Catch me up.` The route begins in [AGENTS.md](AGENTS.md). On handoff, leave the current stage, next action, and links to settled decisions or verification in this page. Keep the decision and its reasoning in the assignment notes.
+Start a session in this folder and ask `What should I do for Assignment 3?` or `Catch me up`. Use [CONTEXT.md](CONTEXT.md) to find the next route. Keep decisions and their reasoning in the assignment notes. Check Git or GitHub for the current publication state.
 
 ## Course lecture map
 
