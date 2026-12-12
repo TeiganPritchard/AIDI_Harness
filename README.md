@@ -52,6 +52,14 @@ From the repository root, run the recorded example using the same fitted pipelin
 .\.venv\Scripts\python.exe -m queens_sales.demo
 ```
 
+The demo also shows the reference probability and each original feature's positive or negative contribution in percentage points. They explain the model's estimate rather than changes in the actual sale price. The saved reference sample contains 100 January–June rows. To regenerate the reference and saved explanation after rebuilding the training table, run:
+
+```powershell
+.\.venv\Scripts\python.exe -m queens_sales.explain
+```
+
+This loads the existing fitted model without training it or rescoring the holdout. Rebuild the table first if a Windows checkout changed CSV line endings; the explanation command checks its checksum against the saved model.
+
 To try a different Queens home, use its 10-digit borough, block and lot ID (BBL) with `--bbl` and set the proposed date with `--date YYYY-MM-DD`. This reads the lot from the archived PLUTO ZIP in `data/raw`. The date contributes the year used to calculate building age.
 
 The [A4 evaluation notebook](notebooks/a4-model-evaluation.ipynb) has saved outputs, including a sample prediction, confusion matrix, accuracy, precision, recall, F1, ROC AUC, and calibration. The charts use the April–June validation folds. To rerun the cells in VS Code or Jupyter, use the Python environment from the A4 setup and add the notebook dependencies.

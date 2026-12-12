@@ -11,6 +11,7 @@ import pandas as pd
 
 from .build_training import lots_from_pluto
 from .features import build_features
+from .explain import explain_prediction
 
 
 def main() -> None:
@@ -54,6 +55,16 @@ def main() -> None:
     print("Model inputs:")
     for name in columns:
         print(f"  {name}: {features[name]}")
+
+    reference = json.loads((args.artifact_dir / "shap-background.json").read_text(encoding="utf-8"))
+    if reference["model_version"] != metadata["model_version"] or reference["training_table_sha256"] != metadata["training_table_sha256"]:
+        raise ValueError("The explanation reference must match the saved model.")
+    explanation = explain_prediction(model, inputs, pd.DataFrame(reference["rows"], columns=columns), metadata["positive_label"])
+    print(f"Reference probability: {explanation['reference_probability']:.2%}")
+    print("Factors moving this home's estimated chance up or down:")
+    for factor in explanation["factors"]:
+        print(f"  {factor['label']}: {factor['contribution_percentage_points']:+.2f} percentage points")
+    print("These factors explain the model's estimate; they do not establish changes in sale price.")
 
 
 if __name__ == "__main__":

@@ -8,7 +8,7 @@
 
 **Evidence** · [A3 design](A3.md), [A4 results](A4.md#part-4--results), [evaluation notebook](notebooks/a4-model-evaluation.ipynb), and [saved A4 holdout](artifacts/a4/holdout.json).
 
-**Next action** · Review the [A4 results](A4.md#part-4--results) and record the A4 walkthrough. For A5, start with the [handoff](A4.md#part-5--handoff-to-a5).
+**Next action** · A4 is active at Validate. Review the [A4 results](A4.md#part-4--results), including the implemented [per-home SHAP explanation](artifacts/a4/explanation.json), then record the separate A4 walkthrough and publish the reviewed changes when authorized. The raw-data rebuild matched the course counts, the forest development rerun reproduced its results, six tests passed, and the saved example's probability was unchanged. The prior holdout result was read, not rescored. The student reports the A3 recording is complete; A3 publication and submission remain unverified. For A5, use the [handoff](A4.md#part-5--handoff-to-a5).
 
 Start a session in this folder and ask `Catch me up.` Use [CONTEXT.md](CONTEXT.md) to find the next route. Keep the decision and its reasoning in the assignment notes. Check Git or GitHub for the current branch and publication status.
 

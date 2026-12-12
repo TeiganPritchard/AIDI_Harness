@@ -1,0 +1,49 @@
+{
+  "method": "Tree SHAP, interventional, probability output",
+  "reference_probability": 0.5290754621995025,
+  "probability_above_median": 0.20275332826315773,
+  "reconstructed_probability": 0.20275332341448538,
+  "factors": [
+    {
+      "feature": "bldgclass",
+      "label": "Building class",
+      "contribution_percentage_points": -10.6644615079349,
+      "direction": "down"
+    },
+    {
+      "feature": "bldgarea",
+      "label": "Building floor area",
+      "contribution_percentage_points": -8.298220426579064,
+      "direction": "down"
+    },
+    {
+      "feature": "lotarea",
+      "label": "Lot area",
+      "contribution_percentage_points": -8.071665240189759,
+      "direction": "down"
+    },
+    {
+      "feature": "unitsres",
+      "label": "Residential units",
+      "contribution_percentage_points": -4.490517767566416,
+      "direction": "down"
+    },
+    {
+      "feature": "building_age",
+      "label": "Building age",
+      "contribution_percentage_points": -0.5927078690456256,
+      "direction": "down"
+    },
+    {
+      "feature": "zipcode",
+      "label": "ZIP code",
+      "contribution_percentage_points": -0.5146410671859485,
+      "direction": "down"
+    }
+  ],
+  "interpretation": "These factors explain the model's probability relative to its reference sample; they do not establish changes in sale price or causal effects.",
+  "model_version": "a4-02-forest",
+  "bbl": "4009490034",
+  "sale_date": "2025-04-14",
+  "shap_version": "0.54.1"
+}
