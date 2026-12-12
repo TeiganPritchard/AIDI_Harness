@@ -14,7 +14,9 @@ This course project designs a model that takes a Queens address and proposed sal
 
 ## Using the harness
 
-Open the repository root in Codex and ask “What should I do for Assignment 3?” or “Catch me up” for a read-only status summary. The agent starts with [AGENTS.md](AGENTS.md), reads the [project glossary](GLOSSARY.md), and uses the [decision skill](.agents/skills/assignment-decision/SKILL.md) to research choices and record the student's reasoning. The [lecture map](PROJECT.md#course-lecture-map) links the course material used to design the workflow.
+Open the repository root in Codex and name the assignment or say `Catch me up`. [AGENTS.md](AGENTS.md) points to [CONTEXT.md](CONTEXT.md), where each assignment has a workflow and one home for its decisions. The route map follows the solo approach in the [ICM Software Workspace Template](https://github.com/bipin-a/icm-software-workspace-template).
+
+Ask `Check the project docs` to review evidence against the current assignment. Run the structural check from the repo root using `python tools/check_harness.py`.
 
 The [A3 workflow](stages/A3.md#primary-data-for-the-supported-track) links to the official Queens workbooks and PLUTO 24v2 download. Use `data/raw/` for downloaded inputs as the project moves into implementation.
 

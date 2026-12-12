@@ -4,11 +4,11 @@
 
 **Working track** · The supported Queens home-sales task. The intended user and the decision they face are recorded in [A3.md](A3.md).
 
-**Status** · [A3](https://github.com/TeiganPritchard/AIDI_Harness/blob/main/A3.md) is published. The A4 pipeline matched all reference counts, the forest won development validation, and its [single holdout score and diagnostics](artifacts/a4/holdout.json) are saved.
+**Evidence** · [A3 design](A3.md), [A4 results](A4.md#part-4--results), [evaluation notebook](notebooks/a4-model-evaluation.ipynb), and [saved A4 holdout](artifacts/a4/holdout.json).
 
 **Next action** · Review the [A4 results](A4.md#part-4--results) and record the A4 walkthrough. For A5, start with the [handoff](A4.md#part-5--handoff-to-a5).
 
-Start a session in this folder and ask `Catch me up.` The route begins in [AGENTS.md](AGENTS.md). On handoff, leave the current stage, next action, and links to settled decisions or verification in this page. Keep the decision and its reasoning in the assignment notes.
+Start a session in this folder and ask `Catch me up.` Use [CONTEXT.md](CONTEXT.md) to find the next route. Keep the decision and its reasoning in the assignment notes. Check Git or GitHub for the current branch and publication status.
 
 ## Course lecture map
 
