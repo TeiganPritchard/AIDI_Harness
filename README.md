@@ -8,17 +8,17 @@ This course project designs a model that takes a Queens address and proposed sal
 
 | Assignment | Workflow |
 | --- | --- |
-| A3 · Research and design | [Harness, decision notes, source checks and selected features](stages/A3.md) |
-| A4 · Train and evaluate | [Training pipeline, experiments and model handoff](stages/A4.md) |
-| A5 · Serve the model | [Data import, FastAPI endpoint and feature parity tests](stages/A5.md) |
+| A3 · Research and design | [Harness, decision notes, source checks and selected features](workflows/A3.md) |
+| A4 · Train and evaluate | [Training pipeline, experiments and model handoff](workflows/A4.md) |
+| A5 · Serve the model | [Data import, FastAPI endpoint and feature parity tests](workflows/A5.md) |
 
 ## Using the harness
 
-Open the repository root in Codex and name the assignment or say `Catch me up`. [AGENTS.md](AGENTS.md) points to [CONTEXT.md](CONTEXT.md), where each assignment has a workflow and one home for its decisions. The route map follows the solo approach in the [ICM Software Workspace Template](https://github.com/bipin-a/icm-software-workspace-template).
+Open the repository root in Codex and name the assignment or say `Catch me up`. [AGENTS.md](AGENTS.md) points to [CONTEXT.md](CONTEXT.md). Assignment workflows live in [`workflows/`](workflows/), and reusable skills live in [`.agents/skills/`](.agents/skills/). The route map follows the solo approach in the [ICM Software Workspace Template](https://github.com/bipin-a/icm-software-workspace-template).
 
 Ask `Check the project docs` to review evidence against the current assignment. Run the structural check from the repo root using `python tools/check_harness.py`.
 
-The [A3 workflow](stages/A3.md#primary-data-for-the-supported-track) links to the official Queens workbooks and PLUTO 24v2 download. Use `data/raw/` for downloaded inputs as the project moves into implementation.
+The [A3 workflow](workflows/A3.md#primary-data-for-the-supported-track) links to the official Queens workbooks and PLUTO 24v2 download. Use `data/raw/` for downloaded inputs as the project moves into implementation.
 
 ## Run A4 locally
 

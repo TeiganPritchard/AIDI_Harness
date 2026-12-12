@@ -1,6 +1,6 @@
 # AIDI 1100 course project
 
-**Active assignment** · [A4 · Build and evaluate](stages/A4.md)
+**Active assignment** · [A4 · Build and evaluate](workflows/A4.md)
 
 **Working track** · The supported Queens home-sales task. The intended user and the decision they face are recorded in [A3.md](A3.md).
 

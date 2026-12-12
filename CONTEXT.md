@@ -4,9 +4,9 @@ Open the workflow for the requested assignment. Pick up at its first open action
 
 | Assignment | Workflow | Decision notes and evidence |
 | --- | --- | --- |
-| A3 · Frame and design | [A3 workflow](stages/A3.md) | [A3.md](A3.md) owns the problem framing, research choices, and feature list. |
-| A4 · Build and evaluate | [A4 workflow](stages/A4.md) | [A4.md](A4.md) owns the implementation spec and results. [A4 handoff](A4.md#part-5--handoff-to-a5) owns the links A5 needs. |
-| A5 · Serve and verify | [A5 workflow](stages/A5.md) | `A5.md` will own the API contract, import choices, and acceptance examples once A5 starts. |
+| A3 · Frame and design | [A3 workflow](workflows/A3.md) | [A3.md](A3.md) owns the problem framing, research choices, and feature list. |
+| A4 · Build and evaluate | [A4 workflow](workflows/A4.md) | [A4.md](A4.md) owns the implementation spec and results. [A4 handoff](A4.md#part-5--handoff-to-a5) owns the links A5 needs. |
+| A5 · Serve and verify | [A5 workflow](workflows/A5.md) | `A5.md` will own the API contract, import choices, and acceptance examples once A5 starts. |
 
 | Request | Start here |
 | --- | --- |

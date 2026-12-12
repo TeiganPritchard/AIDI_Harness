@@ -7,7 +7,7 @@ from urllib.parse import unquote, urlsplit
 
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTES = {f"stages/A{number}.md" for number in (3, 4, 5)}
+ROUTES = {f"workflows/A{number}.md" for number in (3, 4, 5)}
 SKILLS = {
     ".agents/skills/assignment-decision/SKILL.md",
     ".agents/skills/assignment-review/SKILL.md",
