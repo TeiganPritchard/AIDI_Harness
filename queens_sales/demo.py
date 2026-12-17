@@ -19,7 +19,7 @@ def main() -> None:
     parser.add_argument("--bbl", help="10-digit Queens borough, block and lot ID. Defaults to the saved example.")
     parser.add_argument("--date", type=date.fromisoformat, help="Proposed sale date as YYYY-MM-DD")
     parser.add_argument("--raw-dir", type=Path, default=Path("data/raw"), help="Folder with the archived PLUTO ZIP")
-    parser.add_argument("--artifact-dir", type=Path, default=Path("artifacts/a4"), help="Folder with the fitted A4 model")
+    parser.add_argument("--artifact-dir", type=Path, default=Path("artifacts/a4-boosting"), help="Folder with the fitted A4 model")
     args = parser.parse_args()
 
     metadata = json.loads((args.artifact_dir / "metadata.json").read_text(encoding="utf-8"))

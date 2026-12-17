@@ -1,0 +1,25 @@
+{
+  "model_version": "a4-boosting-size-type",
+  "selected_config": "boosting--size-type",
+  "feature_order": [
+    "lotarea",
+    "bldgarea",
+    "bldgclass"
+  ],
+  "training_date_start": "2025-01-02",
+  "training_date_end": "2025-06-30",
+  "training_rows": 3750,
+  "pluto_version": "24v2",
+  "positive_label": 1,
+  "decision_threshold": 0.5,
+  "training_table_sha256": "05c6942b3174ffe8c8f93d10703df955a2c5bbceb0b412d4e5e09f9c10c77ac5",
+  "scikit_learn_version": "1.7.2",
+  "best_parameters": {
+    "model__learning_rate": 0.1,
+    "model__max_depth": 2,
+    "model__min_samples_leaf": 10,
+    "model__n_estimators": 80
+  },
+  "development_brier": 0.19692021374377341,
+  "evaluation_status": "development_only; prior holdout already used by original forest"
+}

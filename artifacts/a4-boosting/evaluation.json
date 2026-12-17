@@ -1,0 +1,42 @@
+{
+  "model_version": "a4-boosting-size-type",
+  "candidate": "boosting--size-type",
+  "development_brier": 0.19692021374377341,
+  "evaluation_method": "nested chronological April\u2013June outer folds",
+  "development_result": "experiments\\expanded\\boosting--size-type.json",
+  "holdout_status": "not_scored; July\u2013December was already evaluated for the original forest",
+  "holdout_brier": null,
+  "historical_holdout": "artifacts/a4/holdout.json",
+  "historical_holdout_model": "a4-02-forest",
+  "development_importance_folds": [
+    {
+      "month": 4,
+      "importance_mean": {
+        "lotarea": 0.0133259499941003,
+        "bldgarea": 0.05440761612538425,
+        "bldgclass": 0.007356817829776813
+      }
+    },
+    {
+      "month": 5,
+      "importance_mean": {
+        "lotarea": 0.021893509947336354,
+        "bldgarea": 0.05954988692439683,
+        "bldgclass": 0.009203152509297124
+      }
+    },
+    {
+      "month": 6,
+      "importance_mean": {
+        "lotarea": 0.01672545888990028,
+        "bldgarea": 0.05642358101201315,
+        "bldgclass": 0.0061717075553119225
+      }
+    }
+  ],
+  "development_permutation_importance": {
+    "lotarea": 0.01731497294377898,
+    "bldgarea": 0.056793694687264744,
+    "bldgclass": 0.007577225964795286
+  }
+}

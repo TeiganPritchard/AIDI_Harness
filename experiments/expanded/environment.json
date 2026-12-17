@@ -1,0 +1,10 @@
+{
+  "training_table_sha256": "05c6942b3174ffe8c8f93d10703df955a2c5bbceb0b412d4e5e09f9c10c77ac5",
+  "development_rows": 3750,
+  "python": "3.13.2",
+  "sklearn": "1.7.2",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "source_sha256": "d7e835de819f4c1147b69e032586b3448a8c84f3a9c8bc256b279ace7959e4ec",
+  "development_sha256": "571107d24e806eb277a6db0771262a13e58adbbc0cb67b426d6f962c53ff280b"
+}

@@ -1,0 +1,2220 @@
+{
+  "brier_tolerance": 0.005,
+  "thresholds": [
+    0.25,
+    0.275,
+    0.3,
+    0.325,
+    0.35,
+    0.375,
+    0.4,
+    0.425,
+    0.45,
+    0.475,
+    0.5,
+    0.525,
+    0.55,
+    0.575,
+    0.6,
+    0.625,
+    0.65,
+    0.675,
+    0.7,
+    0.725,
+    0.75
+  ],
+  "outer_months": [
+    4,
+    5,
+    6
+  ],
+  "inner_validation": "expanding February through month before outer test",
+  "seed": 42,
+  "candidates": [
+    {
+      "id": "prior",
+      "model": "prior",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {}
+      ]
+    },
+    {
+      "id": "logistic--all6",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--all6",
+      "model": "tree",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--all6",
+      "model": "forest",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--all6",
+      "model": "extra_trees",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--all6",
+      "model": "boosting",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--without-lotarea",
+      "model": "logistic",
+      "features": [
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--without-lotarea",
+      "model": "tree",
+      "features": [
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--without-lotarea",
+      "model": "forest",
+      "features": [
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--without-lotarea",
+      "model": "extra_trees",
+      "features": [
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--without-lotarea",
+      "model": "boosting",
+      "features": [
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--without-bldgarea",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--without-bldgarea",
+      "model": "tree",
+      "features": [
+        "lotarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--without-bldgarea",
+      "model": "forest",
+      "features": [
+        "lotarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--without-bldgarea",
+      "model": "extra_trees",
+      "features": [
+        "lotarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--without-bldgarea",
+      "model": "boosting",
+      "features": [
+        "lotarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--without-unitsres",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--without-unitsres",
+      "model": "tree",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--without-unitsres",
+      "model": "forest",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--without-unitsres",
+      "model": "extra_trees",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--without-unitsres",
+      "model": "boosting",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--without-building_age",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--without-building_age",
+      "model": "tree",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--without-building_age",
+      "model": "forest",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--without-building_age",
+      "model": "extra_trees",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--without-building_age",
+      "model": "boosting",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--without-zipcode",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--without-zipcode",
+      "model": "tree",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--without-zipcode",
+      "model": "forest",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--without-zipcode",
+      "model": "extra_trees",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--without-zipcode",
+      "model": "boosting",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--without-bldgclass",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--without-bldgclass",
+      "model": "tree",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--without-bldgclass",
+      "model": "forest",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--without-bldgclass",
+      "model": "extra_trees",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--without-bldgclass",
+      "model": "boosting",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--size-type-zip",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--size-type-zip",
+      "model": "tree",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--size-type-zip",
+      "model": "forest",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--size-type-zip",
+      "model": "extra_trees",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--size-type-zip",
+      "model": "boosting",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--floor-type-zip",
+      "model": "logistic",
+      "features": [
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--floor-type-zip",
+      "model": "tree",
+      "features": [
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--floor-type-zip",
+      "model": "forest",
+      "features": [
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--floor-type-zip",
+      "model": "extra_trees",
+      "features": [
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--floor-type-zip",
+      "model": "boosting",
+      "features": [
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--size-type",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--size-type",
+      "model": "tree",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--size-type",
+      "model": "forest",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--size-type",
+      "model": "extra_trees",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--size-type",
+      "model": "boosting",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--floor-type",
+      "model": "logistic",
+      "features": [
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--floor-type",
+      "model": "tree",
+      "features": [
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--floor-type",
+      "model": "forest",
+      "features": [
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--floor-type",
+      "model": "extra_trees",
+      "features": [
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--floor-type",
+      "model": "boosting",
+      "features": [
+        "bldgarea",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--type-zip",
+      "model": "logistic",
+      "features": [
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--type-zip",
+      "model": "tree",
+      "features": [
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--type-zip",
+      "model": "forest",
+      "features": [
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--type-zip",
+      "model": "extra_trees",
+      "features": [
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--type-zip",
+      "model": "boosting",
+      "features": [
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic--type-only",
+      "model": "logistic",
+      "features": [
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "tree--type-only",
+      "model": "tree",
+      "features": [
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 3,
+          "min_samples_leaf": 40
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 10
+        },
+        {
+          "max_depth": 6,
+          "min_samples_leaf": 40
+        }
+      ]
+    },
+    {
+      "id": "forest--type-only",
+      "model": "forest",
+      "features": [
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "extra_trees--type-only",
+      "model": "extra_trees",
+      "features": [
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "max_depth": 6,
+          "min_samples_leaf": 5,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 5,
+          "max_features": 1.0
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": null,
+          "min_samples_leaf": 10,
+          "max_features": 0.7
+        },
+        {
+          "n_estimators": 80,
+          "max_depth": 12,
+          "min_samples_leaf": 20,
+          "max_features": 1.0
+        }
+      ]
+    },
+    {
+      "id": "boosting--type-only",
+      "model": "boosting",
+      "features": [
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 120,
+          "learning_rate": 0.05,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.1,
+          "max_depth": 2,
+          "min_samples_leaf": 10
+        },
+        {
+          "n_estimators": 80,
+          "learning_rate": 0.05,
+          "max_depth": 3,
+          "min_samples_leaf": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic-log--all6",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "log_lotarea": true,
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic-log--size-type-zip",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "zipcode",
+        "bldgclass"
+      ],
+      "log_lotarea": true,
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "logistic-log--size-type",
+      "model": "logistic",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "bldgclass"
+      ],
+      "log_lotarea": true,
+      "parameters": [
+        {
+          "C": 0.01
+        },
+        {
+          "C": 0.1
+        },
+        {
+          "C": 1
+        },
+        {
+          "C": 10
+        }
+      ]
+    },
+    {
+      "id": "forest--original-fixed",
+      "model": "forest",
+      "features": [
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "building_age",
+        "zipcode",
+        "bldgclass"
+      ],
+      "parameters": [
+        {
+          "n_estimators": 160,
+          "max_depth": 12,
+          "min_samples_leaf": 5
+        }
+      ]
+    }
+  ]
+}

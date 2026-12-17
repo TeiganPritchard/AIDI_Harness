@@ -1,0 +1,30 @@
+{
+  "model_version": "a4-boosting-size-type",
+  "status": "passed",
+  "unit_tests_passed": 12,
+  "feature_order": [
+    "lotarea",
+    "bldgarea",
+    "bldgclass"
+  ],
+  "probability": 0.1835831252305411,
+  "class": 0,
+  "shap_reconstruction_error": 1.7903490912019038e-09,
+  "notebook_executed_code_cells": 6,
+  "holdout_rescored": false,
+  "artifact_sha256": {
+    "config.json": "ca70edc3211a20d7d5b21d724072294aa21f81c047779057013c0757781d9031",
+    "evaluation.json": "85501a93176406767ac888e4a83862a7baa0cb6dbeabb47ec5f48c94d3c3d202",
+    "example.json": "c58e1ff15e645c9b3f3253d7d6d2d7015d90a887763bf88c1381db2e159d9a0b",
+    "explanation.json": "f7cc867ff26e86999b389398ba38d0e35e844f27f2057fc5b68115252234f135",
+    "metadata.json": "2a373cdfeaff45632db3144c7cf0a54aca113995e86822e89405b4e43fcba976",
+    "model.joblib": "b07bc2bb6764ed14ac2c8de2a1dbb1fa4b397c6b09fe026ae98380eec379ebc3",
+    "shap-background.json": "915f2ffb04937357459cabf93ca5f09d70e83a23e820b41e15a5d8223bb2133f"
+  },
+  "source_sha256": {
+    "queens_sales\\select_model.py": "69e739aafad0bb7ad7c0f0210e1683c8cc095d1faa701569faec4d88a8c944fe",
+    "queens_sales\\demo.py": "fd3fb248c44088889015428e98aa7ce80b3c243fab730822fed8febbd286c335",
+    "queens_sales\\explain.py": "829f3b5c14d1410c71a6666ba8381024e4f8923760c1179975898bb30159aadc",
+    "tests\\test_selected_handoff.py": "f63a00bfd4dac877303ca7e8e40cdabf8d6b87f602d48533e2a7de03753db205"
+  }
+}

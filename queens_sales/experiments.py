@@ -9,12 +9,13 @@ import numpy as np
 import pandas as pd
 from sklearn.compose import ColumnTransformer
 from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import ExtraTreesClassifier, GradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GridSearchCV
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import FunctionTransformer, OneHotEncoder, StandardScaler
+from sklearn.tree import DecisionTreeClassifier
 from threadpoolctl import threadpool_limits
 
 from .build_training import HOLDOUT_START
@@ -51,6 +52,13 @@ def development_folds(development: pd.DataFrame) -> list[tuple[np.ndarray, np.nd
 
 
 def feature_names(config: dict) -> list[str]:
+    if "features" in config:
+        selected = config["features"]
+        if not selected or len(set(selected)) != len(selected) or any(name not in FEATURE_NAMES for name in selected):
+            raise ValueError("features must be a nonempty, unique subset of the source features.")
+        if config.get("drop_feature") is not None:
+            raise ValueError("Use either features or drop_feature, not both.")
+        return [name for name in FEATURE_NAMES if name in selected]
     dropped = config.get("drop_feature")
     if dropped is not None and dropped not in FEATURE_NAMES:
         raise ValueError(f"Unrecognized feature to drop: {dropped}")
@@ -66,6 +74,12 @@ def estimator(config: dict):
         model = LogisticRegression(max_iter=1000, random_state=SEED)
     elif family == "forest":
         model = RandomForestClassifier(n_estimators=160, random_state=SEED, n_jobs=1)
+    elif family == "extra_trees":
+        model = ExtraTreesClassifier(n_estimators=160, random_state=SEED, n_jobs=1)
+    elif family == "tree":
+        model = DecisionTreeClassifier(random_state=SEED)
+    elif family == "boosting":
+        model = GradientBoostingClassifier(random_state=SEED)
     else:
         raise ValueError(f"Unknown model family: {family}")
 

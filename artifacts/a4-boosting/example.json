@@ -1,0 +1,22 @@
+{
+  "bbl": "4009490034",
+  "sale_date": "2025-04-14",
+  "lot": {
+    "lotarea": "1800",
+    "bldgarea": "1224",
+    "unitsres": "1",
+    "yearbuilt": "1945",
+    "zipcode": "11370",
+    "bldgclass": "A5",
+    "address": "19-48 81 STREET"
+  },
+  "features": {
+    "lotarea": 1800.0,
+    "bldgarea": 1224.0,
+    "bldgclass": "A5"
+  },
+  "prediction": {
+    "probability_above_median": 0.1835831252305411,
+    "class": 0
+  }
+}

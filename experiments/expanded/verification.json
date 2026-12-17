@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "date": "2026-12-17",
+  "base_git_revision": "ab8e0ac0b2efdde972751af5183a9618070a0841",
+  "uncommitted_working_tree": true,
+  "candidates_audited": 70,
+  "predictions_per_candidate": 1930,
+  "manual_brier_recomputation": "all candidate folds matched within 1e-12",
+  "date_boundaries": "all inner and outer train/test boundaries verified",
+  "reproduced_complete_results": [
+    "forest--all6",
+    "boosting--size-type"
+  ],
+  "simplicity_ranking_independently_checked": true,
+  "original_saved_example_probability": 0.20275332826315773,
+  "original_explanation_reconstruction_verified": true,
+  "candidate_explanation_reconstruction_verified": true,
+  "holdout_rescored": false,
+  "unit_test_command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+  "unit_tests_observed_passed": 11,
+  "source_files_sha256": {
+    "queens_sales/exploration.py": "a9710b859862c57aac79bc6d3d4642b01700b5fad236b5ab6aa4b815390b010a",
+    "queens_sales/experiments.py": "7ae74ba03462a912a5fa5b077a96beca22b5b9e6a591cca025b1725e73788ba6",
+    "queens_sales/candidate_preview.py": "e2c3e6165895814205599db4a9148668c34decf8ff830c5863d2c2e6201cb837",
+    "queens_sales/explain.py": "283a7f7e48ba5bdaa08dae307bea03cf80ee789d42927418e2372afe18d168b6",
+    "queens_sales/features.py": "2a07dda918d8b5419a4895061769b05d5db5e04447937408c94c378c37bfc0d9",
+    "tests/test_exploration.py": "3c7cf8f4addaf6306e0ea89f14b266d4dc3e59c973e64ffdc928e4e10132f3f7",
+    "tests/test_explanations.py": "e84c5ec75055c37e21822ee1d6fb2e69859c91ad111574996a7bf86b9a842043",
+    "requirements.txt": "13454baf411b610503ecfa4ce6a62089ca66403050de1e093be849db8b55b7b3"
+  },
+  "original_artifacts_sha256": {
+    "artifacts\\a4\\example.json": "e2c1cb1ba1f69b08855326bfffb7966408a530995f6d0c63d9cb7ab316fbf5e0",
+    "artifacts\\a4\\explanation.json": "81b35e81f1b95832cc00f8415caa555edca800a0c50a02bb90cc5399fa98d416",
+    "artifacts\\a4\\holdout.json": "b34d6f795980eeeb65ba23c357939b7eb410442fdd85124ae37001e9c0c15090",
+    "artifacts\\a4\\metadata.json": "ecd74afab4eed7764a928475d7dafec8a1a5b6a795bd1ce9dd5a5df92405cb47",
+    "artifacts\\a4\\model.joblib": "c721a722e321cdd0dbf823db5edce714b69a6b78ee1538bc415724108d42bda7",
+    "artifacts\\a4\\shap-background.json": "744068bf864f0083a2a3a3cf6caa914781b2d43a1641dd203de650bda42325c3"
+  }
+}

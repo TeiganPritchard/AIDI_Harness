@@ -1,4 +1,4 @@
-"""Explain the saved forest in probability space using development-only references."""
+"""Explain a forest or binary gradient booster using development-only references."""
 
 import argparse
 import json
@@ -8,7 +8,7 @@ import joblib
 import numpy as np
 import pandas as pd
 import shap
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import GradientBoostingClassifier, RandomForestClassifier
 
 from .experiments import SEED, development_rows, load_table, training_table_sha256
 
@@ -33,8 +33,10 @@ def explain_prediction(pipeline, inputs, background, positive_label=1):
         raise ValueError("Explain one home at a time with a nonempty reference sample.")
     preprocessor = pipeline.named_steps["features"]
     forest = pipeline.named_steps["model"]
-    if not isinstance(forest, RandomForestClassifier):
-        raise ValueError("This explanation implementation requires the selected random forest.")
+    if not isinstance(forest, (RandomForestClassifier, GradientBoostingClassifier)):
+        raise ValueError("This explanation implementation requires a random forest or binary gradient booster.")
+    if isinstance(forest, GradientBoostingClassifier) and len(forest.classes_) != 2:
+        raise ValueError("Gradient-boosting explanations require binary labels.")
     columns = list(preprocessor.feature_names_in_)
     encoded_background = dense(preprocessor.transform(background[columns]))
     encoded_inputs = dense(preprocessor.transform(inputs[columns]))
@@ -44,8 +46,16 @@ def explain_prediction(pipeline, inputs, background, positive_label=1):
     )
     explanation = explainer(encoded_inputs)
     positive_column = list(forest.classes_).index(positive_label)
-    values = explanation.values[0, :, positive_column]
-    base = float(explanation.base_values[0, positive_column])
+    if isinstance(forest, GradientBoostingClassifier):
+        # Binary boosting exposes one SHAP output, for classes_[1].
+        values = explanation.values[0]
+        base = float(explanation.base_values[0])
+        if positive_column == 0:
+            values = -values
+            base = 1 - base
+    else:
+        values = explanation.values[0, :, positive_column]
+        base = float(explanation.base_values[0, positive_column])
     grouped = {name: 0.0 for name in columns}
     for name, transformer, original_columns in preprocessor.transformers_:
         if name == "remainder":
@@ -90,7 +100,7 @@ def explain_prediction(pipeline, inputs, background, positive_label=1):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", type=Path, default=Path("data/processed"))
-    parser.add_argument("--artifact-dir", type=Path, default=Path("artifacts/a4"))
+    parser.add_argument("--artifact-dir", type=Path, default=Path("artifacts/a4-boosting"))
     args = parser.parse_args()
     metadata = json.loads((args.artifact_dir / "metadata.json").read_text())
     table = args.data_dir / "training.csv"

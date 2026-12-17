@@ -1,0 +1,30 @@
+{
+  "method": "Tree SHAP, interventional, probability output",
+  "reference_probability": 0.515350506697435,
+  "probability_above_median": 0.1835831252305411,
+  "reconstructed_probability": 0.183583123440192,
+  "factors": [
+    {
+      "feature": "lotarea",
+      "label": "Lot area",
+      "contribution_percentage_points": -13.675873768712075,
+      "direction": "down"
+    },
+    {
+      "feature": "bldgarea",
+      "label": "Building floor area",
+      "contribution_percentage_points": -11.875038926363818,
+      "direction": "down"
+    },
+    {
+      "feature": "bldgclass",
+      "label": "Building class",
+      "contribution_percentage_points": -7.625825630648409,
+      "direction": "down"
+    }
+  ],
+  "interpretation": "These factors explain the model's probability relative to its reference sample; they do not establish changes in sale price or causal effects.",
+  "model_version": "a4-boosting-size-type",
+  "bbl": "4009490034",
+  "sale_date": "2025-04-14"
+}

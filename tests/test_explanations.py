@@ -38,3 +38,16 @@ class ExplanationTests(TestCase):
         home["lotarea"] = np.nan
         result = explain_prediction(self.model, home, self.background)
         self.assertAlmostEqual(result["reconstructed_probability"], result["probability_above_median"], places=6)
+
+    def test_boosting_subset_explanations_reconstruct_both_class_probabilities(self):
+        columns = ["lotarea", "bldgarea", "bldgclass"]
+        background = self.background[columns]
+        model = estimator({"model": "boosting", "features": columns}).set_params(model__n_estimators=12)
+        model.fit(background, [int(i >= 20) for i in range(40)])
+        for row_index, positive_label in ((0, 1), (39, 1), (0, 0)):
+            with self.subTest(row_index=row_index, positive_label=positive_label):
+                result = explain_prediction(model, background.iloc[[row_index]], background, positive_label)
+                self.assertEqual({f["feature"] for f in result["factors"]}, set(columns))
+                total = result["reference_probability"] + sum(f["contribution_percentage_points"] for f in result["factors"]) / 100
+                self.assertAlmostEqual(total, result["probability_above_median"], places=6)
+                self.assertAlmostEqual(result["reference_probability"], model.predict_proba(background)[:, positive_label].mean(), places=6)

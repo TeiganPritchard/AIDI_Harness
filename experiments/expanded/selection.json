@@ -1,0 +1,27 @@
+{
+  "raw_best": "forest--all6",
+  "simplicity_recommendation": "boosting--size-type",
+  "eligible": [
+    "boosting--size-type",
+    "forest--size-type",
+    "forest--floor-type-zip",
+    "forest--size-type-zip",
+    "boosting--size-type-zip",
+    "forest--without-bldgclass",
+    "forest--without-building_age",
+    "boosting--without-unitsres",
+    "boosting--without-building_age",
+    "boosting--without-zipcode",
+    "forest--without-unitsres",
+    "boosting--without-bldgclass",
+    "forest--without-zipcode",
+    "forest--without-lotarea",
+    "extra_trees--without-zipcode",
+    "boosting--without-lotarea",
+    "forest--all6",
+    "boosting--all6",
+    "forest--original-fixed"
+  ],
+  "tolerance": 0.005,
+  "status": "development recommendation; student model selection pending"
+}
