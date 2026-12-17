@@ -2,7 +2,7 @@
 
 This course project designs a model that takes a Queens address and proposed sale date and estimates the chance of selling above the median of recent eligible sales in the same ZIP. The estimate helps a home seller decide whether to discuss an above-median asking price.
 
-**Current stage** · Assignment 4 expanded development experiments and model review. See [A4.md](A4.md) for the spec and results, [A3.md](A3.md) for the design, and [PROJECT.md](PROJECT.md) for the next action.
+**Current stage** · Assignment 5 import, feature parity, and HTTP endpoints implemented; Docker packaging added, container execution pending a Docker installation. See [A5.md](A5.md) for the contract and evidence, [A4.md](A4.md) for the selected model, and [PROJECT.md](PROJECT.md) for the next action.
 
 ## Assignments
 
@@ -23,6 +23,75 @@ After changes to entry instructions or routing, also run the [fresh-session walk
 The [skill menu](CONTEXT.md#common-requests) shows what to ask for. In Codex you can say `Catch me up`, `Hand this off`, or `Use $grill-with-docs to review my A5 plan`.
 
 The [A3 workflow](workflows/A3.md#primary-data-for-the-supported-track) links to the official Queens workbooks and PLUTO 24v2 download. Use `data/raw/` for downloaded inputs as the project moves into implementation.
+
+## Run the A5 import and parity check
+
+Use the Python environment from the A4 setup below. Keep `nyc_pluto_24v2_csv.zip` in `data/raw`, then run from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m queens_sales.import_pluto
+.\.venv\Scripts\python.exe -m queens_sales.serving_data --output artifacts/a5/import-parity.json
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+The import writes `lots.csv`, `rejects.csv`, and `manifest.json` in ignored `data/serving`. Rerunning replaces the outputs deterministically. The serving-data check resolves the A4 example from the clean CSV, uses the unchanged shared feature module, and verifies feature order, probability, class, and SHAP reconstruction. [Recorded results](A5.md#import-and-feature-parity-verification--december-17)
+
+To demonstrate a rejected negative lot area without changing the real imported dataset:
+
+```powershell
+.\.venv\Scripts\python.exe -m queens_sales.import_pluto tests/fixtures/pluto_serving.csv --output-dir data/serving-demo
+Get-Content data/serving-demo/rejects.csv
+```
+
+The fixture includes the saved A4 property, fictional ambiguous-address lots, an identical duplicate, and one bad record. Inference reads only the clean CSV and its manifest; it does not need the raw archive, sales workbooks, training CSV, or rejects log. Run imports before starting a reader; an incomplete or mismatched data/manifest pair is rejected.
+
+## Run the A5 API
+
+Install the updated dependencies, run the import above, then start the extended A2 app:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn Assignment2:app --host 127.0.0.1 --port 8000
+```
+
+In another PowerShell window:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/predict' -ContentType 'application/json' -Body '{"address":"19-48 81 STREET, Queens, NY 11370","sale_date":"2025-04-14"}'
+Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/add?num1=2&num2=3'
+```
+
+The prediction returns probability `0.183583`, class `0`, BBL, model/PLUTO versions, and per-home SHAP factors; addition returns `{"sum":5}`. [Exact response and error contract](A5.md#acceptance-examples--http-contract) · [Endpoint evidence](artifacts/a5/endpoint-verification.json). Interactive API documentation is available at `http://127.0.0.1:8000/docs` while running.
+
+Data defaults to `data/serving` and the model to `artifacts/a4-boosting`, resolved from the repository root. Override with `QUEENS_A5_DATA_DIR` and `QUEENS_A5_ARTIFACT_DIR` before startup. Assets load once; restart after changing them. If prediction assets fail validation or are missing, `/predict` returns `503` and logs the startup cause, while `/add` remains available. Reimport if older generated files cannot be read by your normal Windows app process; the importer now stages files with inherited directory permissions.
+
+## Build and run the Docker container
+
+The [Dockerfile](Dockerfile) packages Python 3.13, pinned dependencies, app source, and the selected model/example/SHAP reference. [.dockerignore](.dockerignore) limits the build context to those files; generated data, raw inputs, training tables, Git history, notebooks, and experiments are excluded. Clean data is mounted read-only, so reimporting does not require rebuilding the image. Restart the container after replacing imported data.
+
+**Status:** Docker CLI/Desktop was not found on this machine during the availability check. The commands below are prepared, but neither the image build nor container HTTP tests have run. Install/start Docker Desktop with a Linux-container engine before continuing.
+
+From the repository root, after importing PLUTO:
+
+```powershell
+docker version
+docker build --tag aidi-a5:local .
+if ($LASTEXITCODE -ne 0) { throw 'Docker build failed.' }
+$a5ServingPath = (Resolve-Path -LiteralPath 'data/serving').Path
+docker run --detach --rm --name aidi-a5-check --publish 127.0.0.1:8000:8000 --mount "type=bind,source=$a5ServingPath,target=/data,readonly" aidi-a5:local
+```
+
+Wait for `docker logs aidi-a5-check` to show startup completion, then test the running container in PowerShell:
+
+```powershell
+$a5Sum = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/add?num1=2&num2=3'
+if ($a5Sum.sum -ne 5) { throw 'Container /add check failed.' }
+$a5Prediction = Invoke-RestMethod -Method Post -Uri 'http://127.0.0.1:8000/predict' -ContentType 'application/json' -Body '{"address":"19-48 81 STREET, Queens, NY 11370","sale_date":"2025-04-14"}'
+if ($a5Prediction.probability_above_median -ne 0.183583 -or $a5Prediction.class -ne 0 -or $a5Prediction.bbl -ne '4009490034') { throw 'Container /predict parity check failed.' }
+$a5Prediction | ConvertTo-Json -Depth 6
+```
+
+Use the [HTTP acceptance examples](A5.md#acceptance-examples--http-contract) to check missing and invalid requests, and repeat with the imported test fixture for the ambiguous-address response. Record the image ID (`docker image inspect aidi-a5:local --format '{{.Id}}'`), responses and results in A5. Stop this test container afterward with `docker stop aidi-a5-check`; `--rm` removes it automatically. Port 8000 must be free; change the host port and request URLs if another local server is using it. A working `/add` alone does not prove that the model/data loaded successfully—`/predict` must return `200`, not `503`.
 
 ## Run A4 locally
 

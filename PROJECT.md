@@ -1,14 +1,14 @@
 # AIDI 1100 course project
 
-**Active assignment** · [A4 · Build and evaluate](workflows/A4.md)
+**Active assignment** · [A5 · Serve and verify](workflows/A5.md)
 
-**Active phase** · [Validate](workflows/04_validate/CONTEXT.md)
+**Active phase** · [Build](workflows/03_build/CONTEXT.md)
 
 **Working track** · The supported Queens home-sales task. The intended user and the decision they face are recorded in [A3.md](A3.md).
 
-**Evidence** · [Selected-model verification](A4.md#selected-model-export-and-verification), [expanded results](A4.md#expanded-development-results--december-17), [selected A5 handoff](A4.md#part-5--handoff-to-a5), and [evaluation status](artifacts/a4-boosting/evaluation.json).
+**Evidence** · [Docker packaging and availability](A5.md#docker-packaging-and-availability--december-17), [container blocker record](artifacts/a5/docker-verification.json), [local HTTP results](artifacts/a5/endpoint-verification.json), and [selected A4 handoff](A4.md#part-5--handoff-to-a5).
 
-**Next action** · Use the [selected three-input boosting handoff](A4.md#part-5--handoff-to-a5) when beginning [A5 Understand](workflows/A5.md#understand): locate the A2 FastAPI app and write the API/import spec before building. A4 recording and submission remain to verify; address the [selected model's evaluation limitation](A4.md#selected-model-export-and-verification) honestly in the write-up and walkthrough. The student authorized pushing A4 and creating a new A5 branch; check Git/GitHub for current publication state.
+**Next action** · Make a local Docker engine available, then use the [prepared build/run commands](README.md#build-and-run-the-docker-container) and verify the container against the [HTTP acceptance examples](A5.md#acceptance-examples--http-contract). Docker installation/configuration is outside the completed project-file changes; obtain the student's direction for that environment step. Record actual image/HTTP evidence in [A5's container section](A5.md#docker-packaging-and-availability--december-17). Check Git/GitHub for current branch and publication state.
 
 Start a session in this folder and ask `Catch me up.` Use [CONTEXT.md](CONTEXT.md) to find the next route. Keep the decision and its reasoning in the assignment notes. Check Git or GitHub for the current branch and publication status.
 

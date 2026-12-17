@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "pluto_version": "24v2",
+  "source_name": "pluto_serving.csv",
+  "source_sha256": "b97c7dabaa3e37289c7d415f13dc88c15a4a36a0d8cdda755277a5dd97b3075c",
+  "source_rows": 6,
+  "skipped_other_borough": 0,
+  "identical_duplicates": 1,
+  "clean_rows": 4,
+  "rejected_rows": 1,
+  "conflicting_bbls": 0,
+  "columns": [
+    "bbl",
+    "address",
+    "normalized_address",
+    "zipcode",
+    "lotarea",
+    "bldgarea",
+    "unitsres",
+    "yearbuilt",
+    "bldgclass",
+    "pluto_version"
+  ],
+  "lots_sha256": "c7450530e14cdeccfe3426f55f85af844cf8d9d5045c791eb44d0362e9a66b00",
+  "rejects_sha256": "91d22405d267aa3632b47ecc72c0fcdacbf13b7406cd3e6ba525bb956ba7d632"
+}

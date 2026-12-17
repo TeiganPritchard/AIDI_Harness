@@ -1,0 +1,18 @@
+# Send only the runtime app, dependency pins, and selected model/reference.
+**
+!Dockerfile
+!.dockerignore
+!requirements.txt
+!Assignment2.py
+!queens_sales/
+queens_sales/**
+!queens_sales/*.py
+!artifacts/
+artifacts/**
+!artifacts/a4-boosting/
+artifacts/a4-boosting/**
+!artifacts/a4-boosting/model.joblib
+!artifacts/a4-boosting/metadata.json
+!artifacts/a4-boosting/example.json
+!artifacts/a4-boosting/shap-background.json
+!artifacts/a4-boosting/explanation.json

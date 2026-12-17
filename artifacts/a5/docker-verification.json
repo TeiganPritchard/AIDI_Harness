@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-17",
+  "branch": "codex/a5",
+  "base_commit": "d7698332b18a0fc6cc6adc4aa860fc9ec0a7fbd7",
+  "uncommitted_changes": true,
+  "status": "blocked",
+  "availability": {
+    "cli_on_path": null,
+    "common_paths": {
+      "C:\\Program Files\\Docker\\Docker\\resources\\bin\\docker.exe": false,
+      "C:\\Program Files\\Docker\\Docker\\Docker Desktop.exe": false,
+      "C:\\Users\\Teigan\\AppData\\Local\\Docker\\Docker Desktop.exe": false,
+      "C:/Users/Teigan/AppData/Local/Programs/DockerDesktop/Docker Desktop.exe": false,
+      "C:/Users/Teigan/AppData/Local/Programs/DockerDesktop/resources/bin/docker.exe": false
+    },
+    "windows": {
+      "product": "Windows 10 Pro",
+      "version": "22H2",
+      "build": "19045"
+    }
+  },
+  "build_status": "not_run",
+  "container_http_status": "not_run",
+  "additional_observations": [
+    "No Docker/Podman/Rancher installation entries were returned by the checked Windows uninstall keys.",
+    "No com.docker.service was returned.",
+    "WSL listing returned installation/help text instead of a usable distribution list."
+  ],
+  "reason": "Docker CLI/Desktop was not found; no local Docker engine was available to build or run this image.",
+  "next_action": "Install/start Docker Desktop with a Linux-container engine, then build and execute the README container checks.",
+  "packaging_source_sha256": {
+    "Dockerfile": "349d5130524a13b3f15fd891bd374bd2bebc0892712b725f0146634420cc9e74",
+    ".dockerignore": "89635111fd3964d5709f139636b4f8c3714f509e636b96a8d717e5c43037b6e1",
+    "requirements.txt": "a7b880f8ae998a2dd59f7bea02fd3476a082a84ae02e3d2e6c1ff532cb9e710e",
+    "Assignment2.py": "bd49d70af3b9fa0d6ea880a990aa5cb7e59cf404f41ca070c7c19946912d5ca9",
+    "queens_sales/api.py": "fec74a51f3aa451caa19f58850a26fb460ce34b810fad63f9ecf365413166956"
+  },
+  "prior_local_http_evidence": "artifacts/a5/endpoint-verification.json",
+  "local_checks": {
+    "python_tests_passed": 28,
+    "pip_check": "passed",
+    "harness_check": "passed",
+    "git_diff_check": "passed",
+    "container_checks": "not run"
+  }
+}

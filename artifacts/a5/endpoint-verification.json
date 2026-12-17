@@ -1,0 +1,105 @@
+{
+  "status": "passed",
+  "date": "2026-12-17",
+  "branch": "codex/a5",
+  "base_commit": "d7698332b18a0fc6cc6adc4aa860fc9ec0a7fbd7",
+  "uncommitted_changes": true,
+  "transport": "real localhost HTTP to Uvicorn, using the full imported PLUTO CSV",
+  "startup_command": ".venv/Scripts/python.exe -m uvicorn Assignment2:app --host 127.0.0.1 --port <free-port>",
+  "good_request": {
+    "address": "19-48 81 STREET, Queens, NY 11370",
+    "sale_date": "2025-04-14"
+  },
+  "good_status": 200,
+  "good_response": {
+    "probability_above_median": 0.183583,
+    "class": 0,
+    "bbl": "4009490034",
+    "model_version": "a4-boosting-size-type",
+    "pluto_version": "24v2",
+    "explanation": {
+      "reference_probability": 0.515351,
+      "factors": [
+        {
+          "feature": "lotarea",
+          "contribution_percentage_points": -13.675874
+        },
+        {
+          "feature": "bldgarea",
+          "contribution_percentage_points": -11.875039
+        },
+        {
+          "feature": "bldgclass",
+          "contribution_percentage_points": -7.625826
+        }
+      ]
+    }
+  },
+  "missing_status": 404,
+  "missing_response": {
+    "detail": {
+      "code": "address_not_found",
+      "message": "No Queens lot matched this address. Check the street address and ZIP."
+    }
+  },
+  "invalid_status": 422,
+  "invalid_response": {
+    "detail": {
+      "code": "invalid_request",
+      "message": "Use a nonempty address and a valid sale_date in YYYY-MM-DD format."
+    }
+  },
+  "addition_status": 200,
+  "addition_response": {
+    "sum": 5
+  },
+  "unit_tests_passed": 28,
+  "unit_test_command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+  "versions": {
+    "fastapi": "0.168.1",
+    "pydantic": "2.14.4",
+    "starlette": "1.10.0",
+    "uvicorn": "0.58.0",
+    "httpx2": "2.18.1",
+    "scikit-learn": "1.7.2",
+    "shap": "0.54.1"
+  },
+  "source_sha256": {
+    "Assignment2.py": "bd49d70af3b9fa0d6ea880a990aa5cb7e59cf404f41ca070c7c19946912d5ca9",
+    "queens_sales/api.py": "fec74a51f3aa451caa19f58850a26fb460ce34b810fad63f9ecf365413166956",
+    "queens_sales/import_pluto.py": "85952eab48890a65f2bbe67c097c718a341363479b0c19866b16402b1bb2ce2c",
+    "tests/test_api.py": "013a780a8ab51b38ce70e6c4c4faf5e5ed89c26f8849d119ecaaf48c38363f82",
+    "requirements.txt": "a7b880f8ae998a2dd59f7bea02fd3476a082a84ae02e3d2e6c1ff532cb9e710e"
+  },
+  "import_manifest": {
+    "schema_version": 1,
+    "pluto_version": "24v2",
+    "source_name": "nyc_pluto_24v2_csv.zip",
+    "source_sha256": "10d784eb19ef42d8158b6e5be2e52eac493278e92aa92da9ada5f2c28b8c959e",
+    "source_rows": 859012,
+    "skipped_other_borough": 534318,
+    "identical_duplicates": 0,
+    "clean_rows": 323967,
+    "rejected_rows": 727,
+    "conflicting_bbls": 0,
+    "columns": [
+      "bbl",
+      "address",
+      "normalized_address",
+      "zipcode",
+      "lotarea",
+      "bldgarea",
+      "unitsres",
+      "yearbuilt",
+      "bldgclass",
+      "pluto_version"
+    ],
+    "lots_sha256": "7e450c2f120d9fb1cd6a1c180e38f0414810780a6ad98658604f5f3b96542777",
+    "rejects_sha256": "80f1d1f862f2386e59deab38a86490e299da98959ee8da60dfa8ef5a31f5bd57"
+  },
+  "windows_staging_fix": "Replaced private TemporaryDirectory staging with an ordinary child directory that inherits serving-directory permissions; regenerated outputs matched the previous bytes exactly.",
+  "limits": [
+    "Ambiguous-address behavior verified with fixture-backed TestClient tests.",
+    "Docker not yet implemented or verified."
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "status": "passed",
+  "date": "2026-12-17",
+  "branch": "codex/a5",
+  "base_commit": "d7698332b18a0fc6cc6adc4aa860fc9ec0a7fbd7",
+  "uncommitted_changes": true,
+  "python": "3.13.2",
+  "unit_test_command": ".venv/Scripts/python.exe -m unittest discover -s tests -v",
+  "unit_tests_passed": 21,
+  "full_import_command": ".venv/Scripts/python.exe -m queens_sales.import_pluto",
+  "full_rerun": "lots.csv, rejects.csv, and manifest.json matched byte-for-byte on the second full archive import",
+  "full_import_manifest": {
+    "schema_version": 1,
+    "pluto_version": "24v2",
+    "source_name": "nyc_pluto_24v2_csv.zip",
+    "source_sha256": "10d784eb19ef42d8158b6e5be2e52eac493278e92aa92da9ada5f2c28b8c959e",
+    "source_rows": 859012,
+    "skipped_other_borough": 534318,
+    "identical_duplicates": 0,
+    "clean_rows": 323967,
+    "rejected_rows": 727,
+    "conflicting_bbls": 0,
+    "columns": [
+      "bbl",
+      "address",
+      "normalized_address",
+      "zipcode",
+      "lotarea",
+      "bldgarea",
+      "unitsres",
+      "yearbuilt",
+      "bldgclass",
+      "pluto_version"
+    ],
+    "lots_sha256": "7e450c2f120d9fb1cd6a1c180e38f0414810780a6ad98658604f5f3b96542777",
+    "rejects_sha256": "80f1d1f862f2386e59deab38a86490e299da98959ee8da60dfa8ef5a31f5bd57"
+  },
+  "reject_reason_counts": {
+    "zipcode must be a nonzero five-digit ZIP.": 591,
+    "Address must be nonempty text.": 136
+  },
+  "fixture_import_command": ".venv/Scripts/python.exe -m queens_sales.import_pluto tests/fixtures/pluto_serving.csv --output-dir data/serving-demo",
+  "parity_command": ".venv/Scripts/python.exe -m queens_sales.serving_data --output artifacts/a5/import-parity.json",
+  "source_sha256": {
+    "queens_sales/import_pluto.py": "5dc882cbeb713a1b24cc44405dd115adedcb8593537257e3c937bd78d87da7ed",
+    "queens_sales/serving_data.py": "614934c671c2a3d65e8d4ef4bbda1293fdb9ec5cfa58a53aef3f0e515ce17991",
+    "queens_sales/addressing.py": "9e431fc13d6c7f43ccfeaa7c00023ac7eb79043d74010120e567bbd010ab9200",
+    "tests/test_serving_data.py": "e0f94ab34dd1881c06385ea627e1b551d0919255f5ca01be879f0c90db7b49f9",
+    "tests/fixtures/pluto_serving.csv": "b97c7dabaa3e37289c7d415f13dc88c15a4a36a0d8cdda755277a5dd97b3075c"
+  },
+  "scope_limits": [
+    "No HTTP endpoint or Docker proof yet.",
+    "No retraining, holdout rescoring, or modification to the selected A4 artifact bundle.",
+    "Only documented exact street normalization and locality/ZIP suffixes are supported."
+  ],
+  "http_followup": {
+    "evidence": "artifacts/a5/endpoint-verification.json",
+    "correction": "Use inherited directory permissions for staging rather than private TemporaryDirectory ACLs; regenerated full outputs matched all original bytes.",
+    "unit_tests_after_correction": 28,
+    "normal_process_http_prediction": "passed"
+  }
+}

@@ -1,0 +1,2 @@
+source_row,bbl,reason,record_json
+6,4000000004,lotarea must be finite and nonnegative.,"{""bbl"": ""4000000004"", ""borough"": ""QN"", ""address"": ""99-99 BAD LOT ROAD"", ""zipcode"": ""11370"", ""lotarea"": ""-1"", ""bldgarea"": ""1000"", ""unitsres"": ""1"", ""yearbuilt"": ""1950"", ""bldgclass"": ""A1"", ""version"": ""24v2""}"
