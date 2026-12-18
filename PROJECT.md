@@ -2,13 +2,13 @@
 
 **Active assignment** · [A5 · Serve and verify](workflows/A5.md)
 
-**Active phase** · [Build](workflows/03_build/CONTEXT.md)
+**Active phase** · [Validate](workflows/04_validate/CONTEXT.md)
 
 **Working track** · The supported Queens home-sales task. The intended user and the decision they face are recorded in [A3.md](A3.md).
 
-**Evidence** · [Docker packaging and availability](A5.md#docker-packaging-and-availability--december-17), [container blocker record](artifacts/a5/docker-verification.json), [local HTTP results](artifacts/a5/endpoint-verification.json), and [selected A4 handoff](A4.md#part-5--handoff-to-a5).
+**Evidence** · [Container verification](A5.md#container-verification--december-18), [image and HTTP results](artifacts/a5/container-verification.json), [container import/parity results](artifacts/a5/container-integration.json), and [selected A4 handoff](A4.md#part-5--handoff-to-a5).
 
-**Next action** · Make a local Docker engine available, then use the [prepared build/run commands](README.md#build-and-run-the-docker-container) and verify the container against the [HTTP acceptance examples](A5.md#acceptance-examples--http-contract). Docker installation/configuration is outside the completed project-file changes; obtain the student's direction for that environment step. Record actual image/HTTP evidence in [A5's container section](A5.md#docker-packaging-and-availability--december-17). Check Git/GitHub for current branch and publication state.
+**Next action** · Prepare and record the separate A5 screen/voice/face walkthrough of at most eight minutes: import and a rejected record, container startup, good/problem requests, and tests. Use the [verified container results](A5.md#container-verification--december-18) and [README commands](README.md#build-and-run-the-docker-container). Review submission readiness against the A5 brief; publication still requires the student's actual approval. Resume through [AGENTS.md](AGENTS.md) and check Git/GitHub for current branch and publication state.
 
 Start a session in this folder and ask `Catch me up.` Use [CONTEXT.md](CONTEXT.md) to find the next route. Keep the decision and its reasoning in the assignment notes. Check Git or GitHub for the current branch and publication status.
 

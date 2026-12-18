@@ -1,0 +1,124 @@
+{
+  "status": "passed",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.40.1-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "import": {
+    "manifest": {
+      "schema_version": 1,
+      "pluto_version": "24v2",
+      "source_name": "nyc_pluto_24v2_csv.zip",
+      "source_sha256": "10d784eb19ef42d8158b6e5be2e52eac493278e92aa92da9ada5f2c28b8c959e",
+      "source_rows": 859012,
+      "skipped_other_borough": 534318,
+      "identical_duplicates": 0,
+      "clean_rows": 323967,
+      "rejected_rows": 727,
+      "conflicting_bbls": 0,
+      "columns": [
+        "bbl",
+        "address",
+        "normalized_address",
+        "zipcode",
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "yearbuilt",
+        "bldgclass",
+        "pluto_version"
+      ],
+      "lots_sha256": "7e450c2f120d9fb1cd6a1c180e38f0414810780a6ad98658604f5f3b96542777",
+      "rejects_sha256": "80f1d1f862f2386e59deab38a86490e299da98959ee8da60dfa8ef5a31f5bd57"
+    },
+    "rerun_byte_identical": true,
+    "hashes": {
+      "lots.csv": "7e450c2f120d9fb1cd6a1c180e38f0414810780a6ad98658604f5f3b96542777",
+      "rejects.csv": "80f1d1f862f2386e59deab38a86490e299da98959ee8da60dfa8ef5a31f5bd57",
+      "manifest.json": "7bdf415ad9daa91b36800bbcead017d3172996f9fd70ad04927ac3a752b0d11f"
+    }
+  },
+  "parity": {
+    "status": "passed",
+    "model_version": "a4-boosting-size-type",
+    "bbl": "4009490034",
+    "feature_order": [
+      "lotarea",
+      "bldgarea",
+      "bldgclass"
+    ],
+    "features": {
+      "lotarea": 1800.0,
+      "bldgarea": 1224.0,
+      "bldgclass": "A5"
+    },
+    "probability_above_median": 0.1835831252305411,
+    "class": 0,
+    "shap_reconstruction_error": 1.7903490912019038e-09,
+    "imported_rows": 323967,
+    "import_manifest": {
+      "schema_version": 1,
+      "pluto_version": "24v2",
+      "source_name": "nyc_pluto_24v2_csv.zip",
+      "source_sha256": "10d784eb19ef42d8158b6e5be2e52eac493278e92aa92da9ada5f2c28b8c959e",
+      "source_rows": 859012,
+      "skipped_other_borough": 534318,
+      "identical_duplicates": 0,
+      "clean_rows": 323967,
+      "rejected_rows": 727,
+      "conflicting_bbls": 0,
+      "columns": [
+        "bbl",
+        "address",
+        "normalized_address",
+        "zipcode",
+        "lotarea",
+        "bldgarea",
+        "unitsres",
+        "yearbuilt",
+        "bldgclass",
+        "pluto_version"
+      ],
+      "lots_sha256": "7e450c2f120d9fb1cd6a1c180e38f0414810780a6ad98658604f5f3b96542777",
+      "rejects_sha256": "80f1d1f862f2386e59deab38a86490e299da98959ee8da60dfa8ef5a31f5bd57"
+    }
+  },
+  "unit_tests": "passed; see container-tests.txt",
+  "fixture_manifest": {
+    "schema_version": 1,
+    "pluto_version": "24v2",
+    "source_name": "pluto_serving.csv",
+    "source_sha256": "fa08a4306f964b56def9862160e1953c62b67543412fc9ddb6df2b5a7ef91beb",
+    "source_rows": 6,
+    "skipped_other_borough": 0,
+    "identical_duplicates": 1,
+    "clean_rows": 4,
+    "rejected_rows": 1,
+    "conflicting_bbls": 0,
+    "columns": [
+      "bbl",
+      "address",
+      "normalized_address",
+      "zipcode",
+      "lotarea",
+      "bldgarea",
+      "unitsres",
+      "yearbuilt",
+      "bldgclass",
+      "pluto_version"
+    ],
+    "lots_sha256": "c7450530e14cdeccfe3426f55f85af844cf8d9d5045c791eb44d0362e9a66b00",
+    "rejects_sha256": "91d22405d267aa3632b47ecc72c0fcdacbf13b7406cd3e6ba525bb956ba7d632"
+  },
+  "fixture_rejects": "source_row,bbl,reason,record_json\n6,4000000004,lotarea must be finite and nonnegative.,\"{\"\"bbl\"\": \"\"4000000004\"\", \"\"borough\"\": \"\"QN\"\", \"\"address\"\": \"\"99-99 BAD LOT ROAD\"\", \"\"zipcode\"\": \"\"11370\"\", \"\"lotarea\"\": \"\"-1\"\", \"\"bldgarea\"\": \"\"1000\"\", \"\"unitsres\"\": \"\"1\"\", \"\"yearbuilt\"\": \"\"1950\"\", \"\"bldgclass\"\": \"\"A1\"\", \"\"version\"\": \"\"24v2\"\"}\"\n",
+  "fixture_http": [
+    {
+      "case": "ambiguous",
+      "status": 409,
+      "response": {
+        "detail": {
+          "code": "ambiguous_address",
+          "message": "Several Queens lots matched this address. Include the ZIP or a more specific street address."
+        }
+      }
+    }
+  ]
+}

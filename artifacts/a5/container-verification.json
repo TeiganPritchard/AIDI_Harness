@@ -1,0 +1,191 @@
+{
+  "image": {
+    "Id": "sha256:286ffe343eeefdb15586c0efbd96867f2b2eaed1fa8584d0a470f330711b2e7e",
+    "RepoDigests": [
+      "aidi-a5@sha256:286ffe343eeefdb15586c0efbd96867f2b2eaed1fa8584d0a470f330711b2e7e"
+    ],
+    "Created": "2026-12-18T04:29:24.980585334Z",
+    "Architecture": "amd64",
+    "Os": "linux",
+    "Config": {
+      "User": "10001:10001",
+      "ExposedPorts": {
+        "8000/tcp": {}
+      },
+      "Env": [
+        "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+        "LANG=C.UTF-8",
+        "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+        "PYTHON_VERSION=3.13.18",
+        "PYTHON_SHA256=abb0102e6d4ae027509bcb82327d9dd85515b44a3ba8ad538cfc5e9847029f68",
+        "PYTHONDONTWRITEBYTECODE=1",
+        "PYTHONUNBUFFERED=1",
+        "PIP_NO_CACHE_DIR=1",
+        "MPLCONFIGDIR=/tmp/matplotlib",
+        "OMP_NUM_THREADS=1",
+        "OPENBLAS_NUM_THREADS=1",
+        "QUEENS_A5_DATA_DIR=/data",
+        "QUEENS_A5_ARTIFACT_DIR=/app/artifacts/a4-boosting"
+      ],
+      "Cmd": [
+        "python",
+        "-m",
+        "uvicorn",
+        "Assignment2:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000"
+      ],
+      "WorkingDir": "/app",
+      "ArgsEscaped": true
+    }
+  },
+  "tests": "container-tests.txt",
+  "docker_version": {
+    "Client": {
+      "Platform": {
+        "Name": "Docker Engine - Community"
+      },
+      "Version": "29.10.2",
+      "ApiVersion": "1.57",
+      "DefaultAPIVersion": "1.57",
+      "GitCommit": "57d3ebd",
+      "GoVersion": "go1.27.5",
+      "Os": "windows",
+      "Arch": "amd64",
+      "BuildTime": "Thu Dec 10 20:28:42 2026",
+      "Context": "desktop-linux"
+    },
+    "Server": {
+      "Platform": {
+        "Name": "Docker Desktop 4.103.0 (249122)"
+      },
+      "Version": "29.10.2",
+      "ApiVersion": "1.57",
+      "MinAPIVersion": "1.40",
+      "Os": "linux",
+      "Arch": "amd64",
+      "Components": [
+        {
+          "Name": "Engine",
+          "Version": "29.10.2",
+          "Details": {
+            "ApiVersion": "1.57",
+            "Arch": "amd64",
+            "BuildTime": "Thu Dec 10 20:26:38 2026",
+            "Experimental": "false",
+            "GitCommit": "d47b472",
+            "GoVersion": "go1.27.5",
+            "KernelVersion": "6.18.40.1-microsoft-standard-WSL2",
+            "MinAPIVersion": "1.40",
+            "Module": "github.com/moby/moby/v2",
+            "ModuleVersion": "v2.0.0-beta.31+d47b47223495",
+            "Os": "linux"
+          }
+        },
+        {
+          "Name": "containerd",
+          "Version": "v2.4.2",
+          "Details": {
+            "GitCommit": "b7a25261e029d68978bbf290df0a62fc819b3c51"
+          }
+        },
+        {
+          "Name": "runc",
+          "Version": "1.5.3",
+          "Details": {
+            "GitCommit": "v1.5.3-0-g46365c62"
+          }
+        },
+        {
+          "Name": "docker-init",
+          "Version": "0.19.0",
+          "Details": {
+            "GitCommit": "de40ad0"
+          }
+        }
+      ],
+      "GitCommit": "d47b472",
+      "GoVersion": "go1.27.5",
+      "KernelVersion": "6.18.40.1-microsoft-standard-WSL2",
+      "BuildTime": "2026-12-10T20:26:38.000000000+00:00"
+    }
+  },
+  "published_address": "127.0.0.1:18000",
+  "status": "passed",
+  "integration_evidence": "container-integration.json",
+  "candidate_changes": "A5.md and PROJECT.md installation notes only before verification; runtime sources unchanged",
+  "base_commit": "3491d05c220ad2a4cd5537c04081038cdc1d2e3a",
+  "date_utc": "2026-12-18T04:31:53.2039208Z",
+  "source_sha256": {
+    "queens_sales/features.py": "2a07dda918d8b5419a4895061769b05d5db5e04447937408c94c378c37bfc0d9",
+    "Dockerfile": "3ca212112000496fa4b4e9cf03777e4cca90d3156590cffac1879af3053cc2e9",
+    "artifacts/a4-boosting/metadata.json": "2a373cdfeaff45632db3144c7cf0a54aca113995e86822e89405b4e43fcba976",
+    "artifacts/a4-boosting/model.joblib": "b07bc2bb6764ed14ac2c8de2a1dbb1fa4b397c6b09fe026ae98380eec379ebc3",
+    ".dockerignore": "2f97bde3f0c65c9d3352cf9e3e3392a2fe001d883bab8e3431b883b838d92cd4",
+    "Assignment2.py": "5c98a5826c39dad5cce9d7bec10a0afb00da5976b622a43486a4feb23bcd375d",
+    "requirements.txt": "a7b880f8ae998a2dd59f7bea02fd3476a082a84ae02e3d2e6c1ff532cb9e710e",
+    "queens_sales/api.py": "60648b66a2fe24510d65a0cefe9e827339807f2caa639455ae989c0275300e9e",
+    "artifacts/a4-boosting/shap-background.json": "915f2ffb04937357459cabf93ca5f09d70e83a23e820b41e15a5d8223bb2133f"
+  },
+  "limits": "No recording or publication performed; fictional ambiguity exercised over HTTP within a container, with fixture data.",
+  "http": [
+    {
+      "case": "add",
+      "status": 200,
+      "response": {
+        "sum": 5
+      }
+    },
+    {
+      "case": "good",
+      "status": 200,
+      "response": {
+        "probability_above_median": 0.183583,
+        "class": 0,
+        "bbl": "4009490034",
+        "model_version": "a4-boosting-size-type",
+        "pluto_version": "24v2",
+        "explanation": {
+          "reference_probability": 0.515351,
+          "factors": [
+            {
+              "feature": "lotarea",
+              "contribution_percentage_points": -13.675874
+            },
+            {
+              "feature": "bldgarea",
+              "contribution_percentage_points": -11.875039
+            },
+            {
+              "feature": "bldgclass",
+              "contribution_percentage_points": -7.625826
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case": "missing",
+      "status": 404,
+      "response": {
+        "detail": {
+          "code": "address_not_found",
+          "message": "No Queens lot matched this address. Check the street address and ZIP."
+        }
+      }
+    },
+    {
+      "case": "invalid_date",
+      "status": 422,
+      "response": {
+        "detail": {
+          "code": "invalid_request",
+          "message": "Use a nonempty address and a valid sale_date in YYYY-MM-DD format."
+        }
+      }
+    }
+  ],
+  "mount": "data/serving -> /data (read-only)"
+}

@@ -2,7 +2,7 @@
 
 This course project designs a model that takes a Queens address and proposed sale date and estimates the chance of selling above the median of recent eligible sales in the same ZIP. The estimate helps a home seller decide whether to discuss an above-median asking price.
 
-**Current stage** · Assignment 5 import, feature parity, and HTTP endpoints implemented; Docker packaging added, container execution pending a Docker installation. See [A5.md](A5.md) for the contract and evidence, [A4.md](A4.md) for the selected model, and [PROJECT.md](PROJECT.md) for the next action.
+**Current stage** · Assignment 5 import, feature parity, and HTTP endpoints verified in Docker. The recorded walkthrough remains pending. See [A5.md](A5.md) for the contract and evidence, [A4.md](A4.md) for the selected model, and [PROJECT.md](PROJECT.md) for the next action.
 
 ## Assignments
 
@@ -69,7 +69,7 @@ Data defaults to `data/serving` and the model to `artifacts/a4-boosting`, resolv
 
 The [Dockerfile](Dockerfile) packages Python 3.13, pinned dependencies, app source, and the selected model/example/SHAP reference. [.dockerignore](.dockerignore) limits the build context to those files; generated data, raw inputs, training tables, Git history, notebooks, and experiments are excluded. Clean data is mounted read-only, so reimporting does not require rebuilding the image. Restart the container after replacing imported data.
 
-**Status:** Docker CLI/Desktop was not found on this machine during the availability check. The commands below are prepared, but neither the image build nor container HTTP tests have run. Install/start Docker Desktop with a Linux-container engine before continuing.
+**Status:** Docker Desktop's Linux engine built and ran this image successfully on December 18. The published localhost API passed the good, missing-address and invalid-date requests; fixture-backed ambiguity and all 28 tests also passed inside Docker. See the [container verification](A5.md#container-verification--december-18). Start Docker Desktop before running these commands.
 
 From the repository root, after importing PLUTO:
 
